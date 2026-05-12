@@ -17,6 +17,7 @@ const defaultState = {
 };
 
 const state = loadState();
+let taskFilter = "all";
 
 const elements = {
   taskForm: document.querySelector("#task-form"),
@@ -24,6 +25,7 @@ const elements = {
   taskCategory: document.querySelector("#task-category"),
   taskList: document.querySelector("#task-list"),
   taskTemplate: document.querySelector("#task-template"),
+  filterChips: document.querySelectorAll(".filter-chip"),
   habitList: document.querySelector("#habit-list"),
   habitTemplate: document.querySelector("#habit-template"),
   resetButton: document.querySelector("#reset-dashboard"),
@@ -71,6 +73,14 @@ function bindEvents() {
     chip.addEventListener("click", () => {
       setPreset(Number(chip.dataset.minutes), chip.dataset.mode);
       setActivePreset(chip);
+    });
+  });
+
+  elements.filterChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      taskFilter = chip.dataset.filter;
+      elements.filterChips.forEach((item) => item.classList.toggle("active", item === chip));
+      renderTasks();
     });
   });
 }
@@ -228,7 +238,24 @@ function renderTasks() {
   const activeCount = state.tasks.filter((task) => !task.complete).length;
   elements.taskCountPill.textContent = `${activeCount} active`;
 
-  state.tasks.forEach((task) => {
+  const visibleTasks = state.tasks.filter((task) => {
+    if (taskFilter === "active") {
+      return !task.complete;
+    }
+
+    if (taskFilter === "done") {
+      return task.complete;
+    }
+
+    return true;
+  });
+
+  if (visibleTasks.length === 0) {
+    elements.taskList.innerHTML = '<div class="empty-state">No tasks in this view yet. Try a different filter or add a new priority.</div>';
+    return;
+  }
+
+  visibleTasks.forEach((task) => {
     const fragment = elements.taskTemplate.content.cloneNode(true);
     const card = fragment.querySelector(".task-card");
     const title = fragment.querySelector(".task-card__title");

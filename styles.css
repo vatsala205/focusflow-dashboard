@@ -140,6 +140,7 @@ h2 {
 .hero-tags span,
 .pill,
 .preset-chip,
+.filter-chip,
 .ghost-button,
 .task-card__meta {
   border: 1px solid var(--border);
@@ -294,6 +295,25 @@ button {
 .habit-list {
   display: grid;
   gap: 12px;
+}
+
+.task-filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.filter-chip {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 10px 14px;
+  border-radius: 999px;
+}
+
+.filter-chip.active {
+  background: rgba(124, 156, 255, 0.14);
+  border-color: rgba(124, 156, 255, 0.34);
 }
 
 .task-card,
