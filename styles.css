@@ -1,0 +1,497 @@
+:root {
+  --bg: #0a1020;
+  --bg-soft: rgba(14, 22, 44, 0.78);
+  --panel: rgba(12, 18, 35, 0.84);
+  --panel-strong: rgba(19, 28, 52, 0.96);
+  --text: #eff4ff;
+  --muted: #96a8d0;
+  --accent: #7c9cff;
+  --accent-strong: #8ef0d3;
+  --border: rgba(151, 172, 226, 0.16);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  --danger: #ff7f96;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(124, 156, 255, 0.28), transparent 32%),
+    radial-gradient(circle at top right, rgba(142, 240, 211, 0.18), transparent 24%),
+    linear-gradient(180deg, #09111f 0%, #070b16 100%);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+}
+
+.page-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 48px;
+}
+
+.hero {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.topbar,
+.hero-grid,
+.dashboard-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.topbar {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.eyebrow,
+.section-label {
+  margin: 0 0 8px;
+  color: var(--accent-strong);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5vw, 4.3rem);
+  line-height: 0.95;
+  max-width: 10ch;
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+.hero-grid {
+  grid-template-columns: 1.2fr 0.95fr;
+}
+
+.glass-panel,
+.panel {
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.glass-panel {
+  padding: 24px;
+}
+
+.hero-copy {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background:
+    linear-gradient(160deg, rgba(124, 156, 255, 0.16), transparent 48%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0));
+}
+
+.hero-kicker {
+  margin-bottom: 12px;
+  font-size: 1rem;
+  color: #c6d4ff;
+  font-weight: 600;
+}
+
+.hero-text {
+  max-width: 52ch;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.hero-tags span,
+.pill,
+.preset-chip,
+.ghost-button,
+.task-card__meta {
+  border: 1px solid var(--border);
+}
+
+.hero-tags span,
+.pill,
+.preset-chip {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.spotlight-card {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.spotlight-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.spotlight-stats article {
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.spotlight-stats span {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1.85rem;
+  font-weight: 800;
+}
+
+.spotlight-stats p,
+.task-card__meta,
+.habit-card__streak,
+.reflection-footer span,
+#timer-caption {
+  color: var(--muted);
+}
+
+.energy-card {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(124, 156, 255, 0.12), rgba(142, 240, 211, 0.08));
+}
+
+#energy-slider {
+  width: 100%;
+}
+
+.dashboard-grid {
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: start;
+}
+
+.panel {
+  padding: 22px;
+}
+
+.task-panel,
+.reflection-panel {
+  grid-column: 1;
+}
+
+.timer-panel,
+.habits-panel {
+  grid-column: 2;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.pill {
+  color: #d7e0ff;
+  font-size: 0.85rem;
+}
+
+.pill.accent {
+  background: rgba(142, 240, 211, 0.08);
+  color: var(--accent-strong);
+}
+
+.task-form {
+  display: grid;
+  grid-template-columns: 1fr 170px auto;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: rgba(142, 240, 211, 0.5);
+  box-shadow: 0 0 0 4px rgba(142, 240, 211, 0.08);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 180px;
+  line-height: 1.6;
+}
+
+button,
+.ghost-button {
+  border-radius: 16px;
+  padding: 13px 16px;
+  font-weight: 700;
+  transition: transform 0.18s ease, background 0.18s ease, opacity 0.18s ease;
+}
+
+button:hover,
+.ghost-button:hover {
+  transform: translateY(-1px);
+}
+
+button {
+  background: linear-gradient(135deg, var(--accent), #5bd9c6);
+  color: #05101d;
+}
+
+.ghost-button {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+}
+
+.task-list,
+.habit-list {
+  display: grid;
+  gap: 12px;
+}
+
+.task-card,
+.habit-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.task-card__main {
+  display: flex;
+  gap: 14px;
+  align-items: start;
+}
+
+.task-toggle {
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 2px solid rgba(142, 240, 211, 0.45);
+  background: transparent;
+  flex: 0 0 auto;
+}
+
+.task-card.is-complete {
+  opacity: 0.7;
+}
+
+.task-card.is-complete .task-toggle {
+  background: var(--accent-strong);
+}
+
+.task-card.is-complete .task-card__title {
+  text-decoration: line-through;
+}
+
+.task-card__title,
+.habit-card__title {
+  margin-bottom: 7px;
+  font-size: 1rem;
+}
+
+.task-card__meta {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  background: rgba(124, 156, 255, 0.08);
+}
+
+.task-delete {
+  padding: 10px 14px;
+  background: rgba(255, 127, 150, 0.08);
+  color: #ffb6c2;
+}
+
+.timer-panel {
+  display: grid;
+  gap: 20px;
+}
+
+.timer-face {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+
+.timer-ring {
+  width: min(260px, 100%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, rgba(10, 16, 32, 0.92) 57%, transparent 58%),
+    conic-gradient(var(--accent-strong) var(--progress, 0%), rgba(255, 255, 255, 0.06) 0);
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.28);
+}
+
+.timer-ring span,
+.timer-ring small {
+  font-weight: 800;
+  line-height: 1;
+}
+
+.timer-ring span {
+  font-size: clamp(2.8rem, 7vw, 4.2rem);
+}
+
+.timer-ring small {
+  font-size: 1.4rem;
+  color: var(--muted);
+}
+
+.timer-controls,
+.timer-presets,
+.reflection-footer {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.preset-chip {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.preset-chip.active {
+  border-color: rgba(142, 240, 211, 0.5);
+  background: rgba(142, 240, 211, 0.08);
+}
+
+.habit-card {
+  align-items: stretch;
+}
+
+.habit-toggle {
+  min-width: 110px;
+}
+
+.habit-card.is-done {
+  background: linear-gradient(135deg, rgba(124, 156, 255, 0.12), rgba(142, 240, 211, 0.06));
+}
+
+.reflection-label {
+  display: block;
+  margin-bottom: 12px;
+  color: #dce5ff;
+  font-weight: 600;
+}
+
+.empty-state {
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px dashed rgba(151, 172, 226, 0.2);
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 980px) {
+  .hero-grid,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .task-panel,
+  .reflection-panel,
+  .timer-panel,
+  .habits-panel {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .page-shell {
+    width: min(100% - 20px, 1180px);
+    padding-top: 16px;
+  }
+
+  .topbar,
+  .task-form,
+  .panel-header {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar,
+  .panel-header,
+  .task-card,
+  .habit-card {
+    display: grid;
+  }
+
+  .spotlight-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .task-form {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .task-card,
+  .habit-card {
+    justify-content: stretch;
+  }
+
+  .timer-controls > button,
+  .reflection-footer > button,
+  .habit-toggle,
+  .task-delete,
+  .ghost-button {
+    width: 100%;
+  }
+}

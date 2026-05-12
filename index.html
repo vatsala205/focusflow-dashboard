@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusFlow Dashboard</title>
+  <meta
+    name="description"
+    content="A personal study sprint dashboard built with HTML, CSS, and JavaScript."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <nav class="topbar">
+        <div>
+          <p class="eyebrow">FocusFlow</p>
+          <h1>Build calm, high-output study days.</h1>
+        </div>
+        <button id="reset-dashboard" class="ghost-button" type="button">Reset data</button>
+      </nav>
+
+      <div class="hero-grid">
+        <section class="hero-copy glass-panel">
+          <p class="hero-kicker">Study sprint planner</p>
+          <p class="hero-text">
+            Plan your top priorities, run focused sessions, and track your momentum
+            across the day without leaving the browser.
+          </p>
+          <div class="hero-tags">
+            <span>Local storage</span>
+            <span>Focus timer</span>
+            <span>Task board</span>
+            <span>Habit streaks</span>
+          </div>
+        </section>
+
+        <section class="spotlight-card glass-panel">
+          <p class="section-label">Today's pulse</p>
+          <div class="spotlight-stats">
+            <article>
+              <span id="tasks-complete">0</span>
+              <p>Tasks finished</p>
+            </article>
+            <article>
+              <span id="focus-minutes">0</span>
+              <p>Minutes focused</p>
+            </article>
+            <article>
+              <span id="habit-score">0%</span>
+              <p>Habit score</p>
+            </article>
+          </div>
+          <div class="energy-card">
+            <div>
+              <p class="section-label">Energy level</p>
+              <strong id="energy-value">7/10</strong>
+            </div>
+            <input id="energy-slider" type="range" min="1" max="10" value="7" />
+          </div>
+        </section>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <section class="panel task-panel">
+        <div class="panel-header">
+          <div>
+            <p class="section-label">Priority board</p>
+            <h2>Daily task lane</h2>
+          </div>
+          <span id="task-count-pill" class="pill">0 active</span>
+        </div>
+
+        <form id="task-form" class="task-form">
+          <input id="task-title" type="text" maxlength="70" placeholder="Add a high-impact task" required />
+          <select id="task-category">
+            <option value="Deep Work">Deep Work</option>
+            <option value="Revision">Revision</option>
+            <option value="Assignment">Assignment</option>
+            <option value="Reading">Reading</option>
+          </select>
+          <button type="submit">Add task</button>
+        </form>
+
+        <div id="task-list" class="task-list"></div>
+      </section>
+
+      <section class="panel timer-panel">
+        <div class="panel-header">
+          <div>
+            <p class="section-label">Focus engine</p>
+            <h2>Pomodoro timer</h2>
+          </div>
+          <span id="session-badge" class="pill accent">Focus</span>
+        </div>
+
+        <div class="timer-face">
+          <div class="timer-ring">
+            <span id="timer-minutes">25</span>
+            <small>:<span id="timer-seconds">00</span></small>
+          </div>
+          <p id="timer-caption">One intentional session can reset the whole day.</p>
+        </div>
+
+        <div class="timer-controls">
+          <button id="start-timer" type="button">Start</button>
+          <button id="pause-timer" type="button" class="ghost-button">Pause</button>
+          <button id="switch-mode" type="button" class="ghost-button">Switch to break</button>
+        </div>
+
+        <div class="timer-presets">
+          <button class="preset-chip active" data-minutes="25" data-mode="focus" type="button">25 min</button>
+          <button class="preset-chip" data-minutes="45" data-mode="focus" type="button">45 min</button>
+          <button class="preset-chip" data-minutes="10" data-mode="break" type="button">10 min break</button>
+        </div>
+      </section>
+
+      <section class="panel habits-panel">
+        <div class="panel-header">
+          <div>
+            <p class="section-label">Consistency</p>
+            <h2>Habit streaks</h2>
+          </div>
+        </div>
+
+        <div id="habit-list" class="habit-list"></div>
+      </section>
+
+      <section class="panel reflection-panel">
+        <div class="panel-header">
+          <div>
+            <p class="section-label">Daily reflection</p>
+            <h2>Notes that close the loop</h2>
+          </div>
+        </div>
+
+        <label class="reflection-label" for="reflection-input">What moved the day forward?</label>
+        <textarea
+          id="reflection-input"
+          rows="8"
+          maxlength="400"
+          placeholder="Capture wins, friction points, and what to improve tomorrow..."
+        ></textarea>
+        <div class="reflection-footer">
+          <span id="reflection-count">0 / 400</span>
+          <button id="save-reflection" type="button">Save note</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <template id="task-template">
+    <article class="task-card">
+      <div class="task-card__main">
+        <button class="task-toggle" type="button" aria-label="Mark task complete"></button>
+        <div>
+          <h3 class="task-card__title"></h3>
+          <p class="task-card__meta"></p>
+        </div>
+      </div>
+      <button class="task-delete" type="button">Delete</button>
+    </article>
+  </template>
+
+  <template id="habit-template">
+    <article class="habit-card">
+      <div>
+        <h3 class="habit-card__title"></h3>
+        <p class="habit-card__streak"></p>
+      </div>
+      <button class="habit-toggle" type="button"></button>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
