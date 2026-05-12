@@ -2,10 +2,15 @@
 
 FocusFlow Dashboard is a polished frontend productivity app built with plain HTML, CSS, and JavaScript. It helps students and solo builders plan their day, run focus sessions, track simple habits, and save daily reflections with browser-based persistence.
 
+## Overview
+
+The project is designed as a lightweight personal study operating system. Instead of depending on frameworks or external state libraries, it uses browser APIs, reusable DOM rendering, and a strong visual layout to deliver a focused user experience.
+
 ## Features
 
 - Sleek glassmorphism-inspired UI with responsive layout
 - Daily task lane with add, complete, and delete actions
+- Task filters for all, active, and completed work
 - Pomodoro-style focus timer with preset modes
 - Habit streak tracking with live completion score
 - Energy slider and reflection notes saved in `localStorage`
@@ -21,6 +26,14 @@ FocusFlow Dashboard is a polished frontend productivity app built with plain HTM
 
 1. Clone the repository.
 2. Open `index.html` in your browser.
+
+## What This Demonstrates
+
+- Responsive page composition with modern CSS
+- Clean component-like rendering in vanilla JavaScript
+- Persistent app state using `localStorage`
+- Interactive UI behavior without frameworks
+- Product-minded design for a real use case
 
 ## Project Structure
 
