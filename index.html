@@ -8,6 +8,21 @@
     name="description"
     content="A personal study sprint dashboard built with HTML, CSS, and JavaScript."
   />
+  <meta name="theme-color" content="#0a1020" />
+  <meta property="og:title" content="FocusFlow Dashboard" />
+  <meta
+    property="og:description"
+    content="Plan your priorities, run focus sessions, and track habits in a polished browser-based dashboard."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FocusFlow Dashboard" />
+  <meta
+    name="twitter:description"
+    content="Plan your priorities, run focus sessions, and track habits in a polished browser-based dashboard."
+  />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -63,6 +78,7 @@
               <p class="section-label">Energy level</p>
               <strong id="energy-value">7/10</strong>
             </div>
+            <label class="sr-only" for="energy-slider">Energy level</label>
             <input id="energy-slider" type="range" min="1" max="10" value="7" />
           </div>
         </section>
@@ -80,7 +96,9 @@
         </div>
 
         <form id="task-form" class="task-form">
+          <label class="sr-only" for="task-title">Task title</label>
           <input id="task-title" type="text" maxlength="70" placeholder="Add a high-impact task" required />
+          <label class="sr-only" for="task-category">Task category</label>
           <select id="task-category">
             <option value="Deep Work">Deep Work</option>
             <option value="Revision">Revision</option>
@@ -156,7 +174,7 @@
           placeholder="Capture wins, friction points, and what to improve tomorrow..."
         ></textarea>
         <div class="reflection-footer">
-          <span id="reflection-count">0 / 400</span>
+          <span id="reflection-count" aria-live="polite">0 / 400</span>
           <button id="save-reflection" type="button">Save note</button>
         </div>
       </section>

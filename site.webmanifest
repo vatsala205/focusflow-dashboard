@@ -1,0 +1,17 @@
+{
+  "name": "FocusFlow Dashboard",
+  "short_name": "FocusFlow",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0a1020",
+  "theme_color": "#0a1020",
+  "description": "A browser-based dashboard for daily planning, focus sessions, habits, and reflection.",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

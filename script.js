@@ -266,6 +266,9 @@ function renderTasks() {
     title.textContent = task.title;
     meta.textContent = task.category;
     card.classList.toggle("is-complete", task.complete);
+    toggle.setAttribute("aria-pressed", String(task.complete));
+    toggle.setAttribute("aria-label", task.complete ? `Mark ${task.title} active` : `Mark ${task.title} complete`);
+    deleteButton.setAttribute("aria-label", `Delete ${task.title}`);
 
     toggle.addEventListener("click", () => toggleTask(task.id));
     deleteButton.addEventListener("click", () => deleteTask(task.id));
@@ -288,6 +291,8 @@ function renderHabits() {
     streak.textContent = `${habit.streak} day streak`;
     button.textContent = habit.doneToday ? "Completed" : "Mark done";
     card.classList.toggle("is-done", habit.doneToday);
+    button.setAttribute("aria-pressed", String(habit.doneToday));
+    button.setAttribute("aria-label", habit.doneToday ? `Mark ${habit.title} not done today` : `Mark ${habit.title} done today`);
 
     button.addEventListener("click", () => toggleHabit(habit.id));
 
