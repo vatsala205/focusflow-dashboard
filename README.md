@@ -27,6 +27,16 @@ The project is designed as a lightweight personal study operating system. Instea
 1. Clone the repository.
 2. Open `index.html` in your browser.
 
+## Deployment
+
+This project is configured for GitHub Pages deployment through GitHub Actions.
+
+After pushing to `main`, GitHub will publish the contents of the repository as a static site.
+
+Expected production URL:
+
+- `https://vatsala205.github.io/focusflow-dashboard/`
+
 ## What This Demonstrates
 
 - Responsive page composition with modern CSS
