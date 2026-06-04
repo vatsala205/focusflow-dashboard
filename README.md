@@ -33,7 +33,7 @@ This project is configured for GitHub Pages deployment through GitHub Actions.
 
 After pushing to `main`, GitHub will publish the contents of the repository as a static site.
 
-Expected production URL:
+Live URL:
 
 - `https://vatsala205.github.io/focusflow-dashboard/`
 
